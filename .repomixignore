@@ -1,0 +1,6 @@
+# repomix 自身产物：避免递归打包
+repomix-output.*
+
+# 测试与文档
+/tests/
+/docs/
