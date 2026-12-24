@@ -9,6 +9,7 @@ from tests.script_loader import load_skill_script
 def _mock_client(data):
     client = MagicMock(spec=MistClient)
     client.post_list.return_value = data
+    client.post_object.return_value = data
     return client
 
 
@@ -38,7 +39,7 @@ def fenxing_data():
 
 @pytest.fixture
 def channel_data():
-    return [{"bi": [{"id": 1, "direction": "UP"}]}]
+    return {"phaseA": [{"bi": [{"id": 1, "direction": "UP"}]}], "phaseB": []}
 
 
 def test_merge_k(merged_k_data):
@@ -108,7 +109,8 @@ def test_analyze_chan(channel_data):
         result = analyze_chan.main(
             code="000001.SH", period="daily", start_date="2026-01-01", end_date="2026-04-13"
         )
-    assert len(result) > 0
+    assert "phaseA" in result
+    assert "phaseB" in result
 
 
 def test_analyze_chan_endpoint(channel_data):
@@ -116,9 +118,19 @@ def test_analyze_chan_endpoint(channel_data):
     client = _mock_client(channel_data)
     with patch.object(analyze_chan, "MistClient", return_value=client):
         analyze_chan.main(
-            code="000001.SH", period="daily", start_date="2026-01-01", end_date="2026-04-13"
+            code="000001.SH",
+            period="daily",
+            start_date="2026-01-01",
+            end_date="2026-04-13",
+            source="tdx",
         )
-    assert client.post_list.call_args[0][0] == "/v1/chan/channel"
+    assert client.post_object.call_args[0][0] == "/v1/chan/bi-channel"
+    body = client.post_object.call_args[0][1]
+    assert body["code"] == "000001"
+    assert body["period"] == 1440
+    assert body["startDate"] == "2026-01-01"
+    assert body["endDate"] == "2026-04-13"
+    assert body["source"] == "tdx"
 
 
 @pytest.mark.parametrize(
@@ -127,7 +139,6 @@ def test_analyze_chan_endpoint(channel_data):
         ("merge_k", "/v1/chan/merge-k"),
         ("create_bi", "/v1/chan/bi"),
         ("get_fenxing", "/v1/chan/fenxing"),
-        ("analyze_chan", "/v1/chan/channel"),
     ],
 )
 def test_chan_body_params(module_name, endpoint, merged_k_data):
@@ -157,7 +168,6 @@ def test_chan_body_params(module_name, endpoint, merged_k_data):
         ("merge_k", "/v1/chan/merge-k"),
         ("create_bi", "/v1/chan/bi"),
         ("get_fenxing", "/v1/chan/fenxing"),
-        ("analyze_chan", "/v1/chan/channel"),
     ],
 )
 def test_chan_scripts_delegate_to_shared_runner(module_name, endpoint):

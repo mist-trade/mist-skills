@@ -12,13 +12,13 @@ Analyze market data using Chan Theory (缠论) via the mist backend.
 Chan Theory analysis follows a sequential pipeline:
 
 ```
-merge_k → create_bi → get_fenxing → channel
+merge_k → create_bi → get_fenxing → bi-channel
 ```
 
 1. **merge_k**: Merge raw K-lines by containment relationship
 2. **create_bi**: Identify strokes (笔) from merged K-lines
 3. **get_fenxing**: Find fractals (分型) — top/bottom turning points
-4. **channel**: Build channels and identify consolidation zones (中枢)
+4. **bi-channel**: Build two-phase bi-level channels (`{ phaseA, phaseB }`) and identify consolidation zones (中枢)
 
 ## Available Scripts
 
@@ -44,11 +44,11 @@ python scripts/get_fenxing.py --code 000001.SH --period daily --start-date "2026
 Returns: Fenxing data marking potential reversal points.
 
 ### analyze_chan
-Full Chan Theory analysis in one call. Runs the complete pipeline: merge → bi → fenxing → channel.
+Full Chan Theory bi-level channel analysis via `POST /v1/chan/bi-channel`.
 ```bash
 python scripts/analyze_chan.py --code 000001.SH --period daily --start-date "2026-01-01" --end-date "2026-04-13"
 ```
-Returns: Channel data with consolidation zones.
+Returns: Two-phase channel object `{ phaseA, phaseB }` with consolidation zones.
 
 ## Common Parameters
 
@@ -73,7 +73,7 @@ Defaults and guardrails:
 - Use `daily` when the user does not specify a period.
 - Use `tdx` unless the user asks for another source.
 - Prefer a broad enough date range for Chan Theory structure detection.
-- Empty `analyze_chan` results mean no channel was identified for that window; this is not an API error.
+- Empty `phaseB` in `analyze_chan` results means no channel was identified for that window; this is not an API error.
 
 ## Mist API Notes
 

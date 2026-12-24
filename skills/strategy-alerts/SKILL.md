@@ -45,4 +45,4 @@ or:
 - Do not execute strategy rules in AstrBot.
 - Do not query datasource, raw provider, TDX, or QMT APIs.
 - Do not create strategy signals from this skill.
-- Treat operator acknowledgement as a separate backend/UI action.
+- Delivery statuses are limited to `pending`, `delivered`, and `failed` (manual Web UI acknowledgement is retired).

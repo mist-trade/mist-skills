@@ -38,7 +38,7 @@
    - **`MistApiContractError`**：后端响应无法被解析为标准统一 Envelope 时的契约破坏异常（缺少必要字段、数据格式错位或非 JSON 体）。
 2. **后端端点映射标准**：
    - 指标族端点：`/v1/indicators/{name}`（例如 `/v1/indicators/k`, `/v1/indicators/macd`, `/v1/indicators/kdj`, `/v1/indicators/rsi`）；
-   - 缠论几何端点：`/v1/chan/{name}`（`/v1/chan/merge-k`, `/v1/chan/bi`, `/v1/chan/fenxing`, `/v1/chan/channel`）；
+   - 缠论几何端点：`/v1/chan/{name}`（`/v1/chan/merge-k`, `/v1/chan/bi`, `/v1/chan/fenxing`, `/v1/chan/bi-channel`, `/v1/chan/duan`, `/v1/chan/duan-channel`）；
    - 证券元数据与自愈补采：`/v1/securities`, `/v1/security-sources`, `/v1/collector/collect`；
    - 告警消费与回写：`/v1/strategy-alert-events`。
 
@@ -62,7 +62,7 @@
    - `mist-skills` 中的 AstrBot 属于**交互式外围机器人终端**。
 2. **告警消费闭环**：
    - 流程：调用 `list_pending_strategy_alerts()`（`GET /v1/strategy-alert-events?status=pending`）拉取事件 $\to$ 机器人发送消息 $\to$ 成功调用 `mark_strategy_alert_delivered(id)` 或失败调用 `mark_strategy_alert_failed(id)`；
-   - 操作员在 Web UI 上的确认（`acknowledged`）属独立操作，不得由机器人代劳。
+   - 告警状态仅包含 `pending / delivered / failed`（Web UI 人工确认 `acknowledged` 已退役）。
 
 ---
 

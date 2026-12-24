@@ -7,11 +7,11 @@
 - Skills：`data-query`、`technical-indicators`、`chan-theory`、
   `strategy-alerts`。
 - Python path：`PYTHONPATH=/AstrBot/data`。
-- Backend：`MIST_API_BASE_URL=http://www.moyui.mist/api/mist`。
+- Backend：`MIST_API_BASE_URL=http://127.0.0.1:8001`（生产为宿主机 `http://<backend-host>:8001`）。
 - 默认 source：`MIST_DEFAULT_SOURCE=tdx`。
 
-容器如果不能解析 `www.moyui.mist`，先修复 Docker DNS/hosts；临时诊断可使用
-`http://host.docker.internal/api/mist`，不要改成 datasource `:9001/:9002`。
+容器如果不能解析宿主机地址，先检查 Docker 网络/hosts；临时诊断可使用
+`http://host.docker.internal:8001`，不要改成 datasource `:9001/:9002`。
 
 ## 容器 smoke
 
@@ -41,7 +41,7 @@ docker exec astrbot sh -lc \
   'PYTHONPATH=/AstrBot/data python /AstrBot/data/skills/chan-theory/scripts/merge_k.py --code 600519.SH --period daily --start-date 2026-01-01 --end-date 2026-06-28 --source tdx'
 ```
 
-预期：返回合并 K；窗口不形成中枢时 `analyze_chan.py` 可以返回空数组。
+预期：返回合并 K；窗口不形成中枢时 `analyze_chan.py` 返回空数组。
 
 ## 排查顺序
 
