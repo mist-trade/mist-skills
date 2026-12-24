@@ -25,7 +25,7 @@ Agent skills suite for Mist: market-data queries, Chan Theory structural analysi
 - **Pure Standard Client Access**: All scripts call Mist Backend REST APIs (`/v1/*`, port 8001) exclusively; never direct to TDX/QMT hardware datasources — maintaining clear architectural boundaries.
 - **Period Alias Auto-Mapping**: Human-friendly aliases (`5min`, `daily`, `1d`, `30m`, …) are automatically mapped to backend numeric enums.
 - **Synergy with Mist Notification Pipeline**:
-  - Enterprise Webhooks (WeCom, Feishu, etc.) with strict rate limiting are handled by `apps/notification` within the core backend;
+  - Enterprise Webhooks (Feishu, Bark, Webhook) with strict rate limiting are handled by `apps/notification` within the core backend;
   - AstrBot functions as an external interactive chat assistant, querying pending alerts via `GET /v1/strategy-alert-events?status=pending` and writing back outcomes via `POST /v1/strategy-alert-events/:id/delivered` or `failed`.
 - **AstrBot-Native**: Mount directly into the AstrBot plugin directory to power an in-group quantitative research assistant.
 

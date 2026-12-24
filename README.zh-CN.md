@@ -25,7 +25,7 @@ Mist Skills 为大语言模型 Agent（如 OpenAI Codex、Claude 等）与智能
 - **纯标准客户端访问**：所有脚本严格调用 Mist Backend REST API（`/v1/*`，端口 8001），不直连底层 TDX/QMT 硬件数据源，保持清晰的微服务架构分层。
 - **周期别名自动转换**：智能支持人类自然语言别名（`5min`、`daily`、`1d`、`30m` 等）向后端标准数字枚举的自动映射。
 - **协同与通知链路定位**：
-  - Mist 生产体系中，企业微信、飞书等实盘 Webhook 由 `apps/notification` 统一调度与频控；
+  - Mist 生产体系中，飞书、Bark、Webhook 等实盘通知由 `apps/notification` 统一调度与频控；
   - AstrBot 作为群聊/个人外围交互终端，通过 `GET /v1/strategy-alert-events?status=pending` 拉取属于机器人的未决事件，向群/用户投递后，通过 `POST /v1/strategy-alert-events/:id/delivered`（或 `failed`）将投递状态回写 Mist 后端。
 - **AstrBot 插件原生兼容**：支持直接挂载至 AstrBot 插件目录，赋能聊天群内智能量化投研助手。
 
